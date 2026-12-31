@@ -1,0 +1,12 @@
+.git
+.venv
+.ruff_cache
+__pycache__
+.panel
+.env
+config.json
+matching.json
+jobs*.json
+*.db
+*.sqlite
+*.sqlite3

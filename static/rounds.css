@@ -1,0 +1,69 @@
+.rounds {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px 16px;
+  background: white;
+  border: 1px solid #e0e9ed;
+  border-radius: 12px;
+  margin: 0 0 18px;
+  font-size: 14px;
+  color: #22354a;
+}
+.rounds strong {
+  font-weight: 650;
+}
+#roundLinks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 240px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#roundLinks a {
+  white-space: nowrap;
+  padding: 6px 11px;
+  font-size: 13px;
+  border-radius: 7px;
+  color: #4b6073;
+  text-decoration: none;
+}
+#roundLinks a:hover,
+#roundLinks a.newest {
+  color: #007664;
+  background: #eaf9f5;
+}
+#roundLinks a[aria-current] {
+  color: white;
+  background: #008675;
+}
+#matchNext {
+  border: 1px solid #b5e4d8;
+  color: #007a66;
+  background: #f2fcf9;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+#matchNext:hover {
+  background: #e2f7ef;
+}
+@media (max-width: 650px) {
+  .rounds {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  #matchNext {
+    margin-left: auto;
+  }
+  #roundLinks {
+    order: 3;
+    flex-basis: 100%;
+  }
+  #roundLinks a {
+    padding: 5px 8px;
+  }
+}

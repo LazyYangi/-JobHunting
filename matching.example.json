@@ -1,0 +1,20 @@
+{
+  "min_salary_k": 0,
+  "cities": {
+    "上海": 1,
+    "苏州": 1,
+    "杭州": 1,
+    "无锡": 1,
+    "南京": 1,
+    "宁波": 1
+  },
+  "degrees": ["大专", "学历不限"],
+  "max_experience_years": 6,
+  "exclude_deep_ai": true,
+  "profile_evidence": {
+    "php": "PHP、ThinkPHP、Laravel 的项目经验",
+    "vue": "Vue、H5、小程序和管理后台的项目经验",
+    "python": "Python、FastAPI 项目经验",
+    "ai": "LLM API、RAG、SSE 和 MCP 应用经验"
+  }
+}

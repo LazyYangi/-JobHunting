@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+config.json
+matching.json
+jobs*.json
+.panel/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.py[cod]
+*.sqlite
+*.sqlite3
+*.db

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <link rel="stylesheet" href="/static/rounds.css" />
+    <script src="/static/delivery.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>职采 · 职位采集工作台</title>
+    <link rel="icon" href="/static/logo.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="/"><img src="/static/logo.svg" alt="" />职采</a>
+        <nav>
+          <button data-tab="work" class="active">
+            <i data-i="grid"></i>采集工作台
+          </button>
+          <button data-tab="history"><i data-i="history"></i>采集历史</button>
+          <button data-tab="stars"><i data-i="star"></i>我的收藏</button>
+          <a class="matchesLink" href="/matches"
+            ><i data-i="check"></i>投递清单</a
+          >
+        </nav>
+        <div class="service">
+          <span id="config"></span><b></b
+          ><button id="help"><i data-i="help"></i>使用说明</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div class="line">
+          <h1 id="title">职位采集</h1>
+          <span id="source">BOSS 直聘</span><span id="stamp"></span
+          ><button id="toAll" hidden>返回汇总</button>
+        </div>
+        <div class="line" id="actions">
+          <button class="btn" id="settings">
+            <i data-i="settings"></i>采集设置
+          </button>
+          <button class="btn primary" id="start">
+            <i data-i="play"></i>开始采集
+          </button>
+        </div>
+      </div>
+      <section id="schedule" hidden>
+        <div class="timerInfo">
+          <i data-i="clock"></i>
+          <strong id="timerTitle">定时采集</strong>
+          <span id="timerNext"></span>
+        </div>
+        <div class="timerActions">
+          <button id="timerDetails">计划设置</button>
+          <button id="timerToggle"></button>
+        </div>
+      </section>
+      <section class="rounds" id="rounds" aria-label="职位匹配轮次">
+        <strong>职位匹配</strong>
+        <div id="roundLinks"></div>
+        <button
+          id="matchNext"
+          title="从本地职位库筛选收录所有未推荐且符合条件的岗位并生成新页面"
+        >
+          匹配下一轮
+        </button>
+      </section>
+      <div id="run" hidden></div>
+      <section id="history" class="box" hidden></section>
+      <div id="workspace">
+        <section class="stats" aria-label="当前筛选结果统计">
+          <div class="box metric">
+            <div>职位总数<strong id="jobsCount">–</strong></div>
+            <img src="/static/briefcase.svg" alt="" />
+          </div>
+          <div class="box metric">
+            <div>覆盖公司<strong id="companyCount">–</strong></div>
+            <img src="/static/company.svg" alt="" />
+          </div>
+          <div
+            class="box metric"
+            title="可识别的月薪区间中点的平均值，单位为千元"
+          >
+            <div>平均月薪<strong id="average">–</strong></div>
+            <img src="/static/coins.svg" alt="" />
+          </div>
+          <div class="box metric">
+            <div>覆盖城市<strong id="cityCount">–</strong></div>
+            <img src="/static/location.svg" alt="" />
+          </div>
+        </section>
+        <div class="columns">
+          <aside class="box">
+            <div class="sectionHead">
+              <h2><i data-i="filter"></i>筛选条件</h2>
+              <button id="reset"><i data-i="reset"></i>重置</button>
+            </div>
+            <label id="hideLabel"
+              ><input
+                id="hideApplied"
+                type="checkbox"
+                checked
+              />隐藏已投递和已沟通</label
+            >
+            <form id="filters" autocomplete="off">
+              <label
+                >关键词<span class="input"
+                  ><i data-i="search"></i
+                  ><input
+                    type="search"
+                    name="keyword"
+                    placeholder="搜索职位或公司"
+                    maxlength="150" /></span
+              ></label>
+              <label
+                >工作城市<span class="input"
+                  ><i data-i="pin"></i
+                  ><input
+                    type="text"
+                    name="city"
+                    list="cities"
+                    placeholder="不限城市"
+                    maxlength="150" /><datalist id="cities"></datalist></span
+              ></label>
+              <label
+                >月薪范围 <small>（K）</small
+                ><span class="range"
+                  ><input
+                    type="number"
+                    min="0"
+                    max="999"
+                    step=".5"
+                    name="min"
+                    value="17"
+                    placeholder="最低薪资" /><em>—</em
+                  ><input
+                    type="number"
+                    min="0"
+                    max="999"
+                    step=".5"
+                    name="max"
+                    placeholder="最高薪资" /></span
+              ></label>
+              <fieldset>
+                <legend>工作经验</legend>
+                <div class="chips" id="experience"></div>
+              </fieldset>
+              <fieldset>
+                <legend>学历要求</legend>
+                <div class="chips" id="degree"></div>
+              </fieldset>
+              <details id="more">
+                <summary>更多筛选<i data-i="down"></i></summary>
+                <label
+                  >职位描述或技能<input
+                    type="search"
+                    name="description"
+                    placeholder="例如 Python、Vue"
+                    maxlength="150"
+                /></label>
+                <label
+                  >公司名称<input
+                    type="search"
+                    name="company"
+                    placeholder="公司关键词"
+                    maxlength="150"
+                /></label>
+                <label
+                  >排除关键词<input
+                    type="search"
+                    name="exclude"
+                    placeholder="排除职位名或公司名"
+                    maxlength="150"
+                /></label>
+                <label
+                  >所属行业<input
+                    type="search"
+                    name="industry"
+                    placeholder="例如 互联网"
+                    maxlength="150"
+                /></label>
+                <label
+                  >公司规模<input
+                    type="search"
+                    name="scale"
+                    placeholder="例如 100-499人"
+                    maxlength="150"
+                /></label>
+                <p>行业和规模仅适用于面板新采集的数据。</p>
+              </details>
+              <div class="hint">筛选实时生效，也用于下次采集。</div>
+            </form>
+          </aside>
+          <section class="box results">
+            <div class="tableHead">
+              <h2><span id="scope">职位汇总</span><span id="count"></span></h2>
+              <div class="line">
+                <div class="sort">
+                  <i data-i="sort"></i
+                  ><select id="order" aria-label="排序方式">
+                    <option value="original">默认排序</option>
+                    <option value="high">薪资从高到低</option>
+                    <option value="low">薪资从低到高</option>
+                    <option value="company">公司名称</option></select
+                  ><i data-i="down"></i>
+                </div>
+                <div class="popup">
+                  <button id="download" class="btn">
+                    <i data-i="download"></i>导出数据<i data-i="down"></i>
+                  </button>
+                  <div id="formats" hidden>
+                    <button data-format="csv">导出 CSV</button
+                    ><button data-format="json">导出 JSON</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>职位 / 公司</th>
+                    <th>月薪</th>
+                    <th>工作城市</th>
+                    <th>工作经验</th>
+                    <th>学历</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+            <div id="empty" hidden></div>
+            <div id="pager"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <dialog id="modal">
+      <div class="dialogHead">
+        <h2 id="modalTitle"></h2>
+        <button id="close" aria-label="关闭"><i data-i="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

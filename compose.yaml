@@ -1,0 +1,16 @@
+services:
+  job-collector:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PANEL_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8766:8765"
+    volumes:
+      - panel_data:/app/.panel
+      - ./matching.json:/app/matching.json:ro
+
+volumes:
+  panel_data:

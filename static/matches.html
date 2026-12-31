@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <link rel="stylesheet" href="/static/rounds.css" />
+    <script src="/static/delivery.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>投递清单 · 职采</title>
+    <link rel="stylesheet" href="/static/matches.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="/"
+          ><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#009982" />
+            <path d="M6 11 16 6 26 11 16 16Z" fill="white" />
+            <path
+              d="m7 16 9 4.5 9-4.5M7 21l9 4.5 9-4.5"
+              stroke="#fff"
+              stroke-width="2.2"
+              fill="none"
+              stroke-linecap="round"
+            /></svg
+          >职采</a
+        ><a href="/" class="back">← 采集工作台</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="kicker">全栈开发　 /　 PHP · PYTHON · VUE</div>
+          <h1>投递清单</h1>
+        </div>
+        <div id="info"></div>
+      </div>
+      <section class="rounds" id="rounds" aria-label="职位匹配轮次">
+        <strong>职位匹配</strong>
+        <div id="roundLinks"></div>
+        <button
+          id="matchNext"
+          title="从本地职位库筛选收录所有未推荐且符合条件的岗位并生成新页面"
+        >
+          匹配下一轮
+        </button>
+      </section>
+      <section class="batch-bar" id="batchBar" aria-label="自动批量投递" hidden>
+        <div class="batch-head">
+          <div class="batch-title">
+            <strong>批量投递（后台常驻）</strong>
+            <span class="batch-badge" id="batchBadge">未开启</span>
+            <span class="batch-meta" id="batchMeta"></span>
+          </div>
+          <button
+            id="batchToggle"
+            class="batch-btn"
+            title="开启后由本机后台持续运行：每隔 1 分钟投递 1 个匹配职位，失败记录后跳过，投完自动匹配下一轮；每次采集完成后自动检测新职位"
+          >
+            开启自动批量投递
+          </button>
+        </div>
+        <div class="batch-status" id="batchStatus">
+          开启后同步保持定时采集运行，每隔 1 分钟自动投递 1 个匹配职位；无候选时保持待命，每次采集完成后自动检测并继续投递（关闭网页也会在后台运行）。
+        </div>
+        <ul class="batch-log" id="batchLog" hidden></ul>
+      </section>
+      <p id="hint"></p>
+      <div id="offline" hidden>
+        这是导出的只读快照。<a href="http://127.0.0.1:8765/matches"
+          >打开本机页面更新标记 ↗</a
+        >
+      </div>
+      <nav>
+        <button data-tab="todo">待投递 <b></b></button>
+        <button data-tab="applied">已投递 <b></b></button>
+        <button data-tab="contact">沟通记录 <b></b></button>
+        <button data-tab="excluded">筛选排除 <b></b></button>
+      </nav>
+      <section class="tools" aria-label="清单筛选">
+        <input
+          id="search"
+          type="search"
+          placeholder="搜索公司、职位或技能"
+          aria-label="搜索公司、职位或技能"
+        />
+        <select id="city" aria-label="城市">
+          <option value="">所有城市</option>
+        </select>
+        <select id="degree" aria-label="学历">
+          <option value="">所有学历</option>
+          <option value="open">大专 / 学历不限</option>
+          <option value="本科">本科</option>
+        </select>
+        <select id="category" aria-label="方向">
+          <option value="">全部方向</option>
+          <option>PHP</option>
+          <option>Python</option>
+          <option>全栈</option>
+          <option>前端</option>
+          <option>AI</option>
+        </select>
+        <button id="reset">重置</button><span id="counter" role="status"></span>
+      </section>
+      <div id="list"></div>
+      <p class="foot">
+        根据本机职位库与简历整理。月薪单位为千元，学历和经验取自职位卡片。详情以招聘方最新说明为准。点击「立即投递」会向招聘方发起沟通，平台接受后记为已投递。不会自动发送简历附件或卡片中的开场白。
+      </p>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <script src="/static/matches.js"></script>
+  </body>
+</html>
